@@ -37,17 +37,36 @@ cargo build --release
 ## Run
 
 ```bash
-# Let NetHack prompt for character (or set --nethack-player):
-./target/release/nethack-mcp --nethack-cmd "nethack" --nethack-player Agent
+# Let NetHack prompt for character, or set --player to pass `nethack -u <name>`:
+./target/release/nethack-mcp --nethack-cmd "nethack" --player Agent
 
 # With a mirror file a human can watch:
-./target/release/nethack-mcp --nethack-mirror /tmp/nh.log
+./target/release/nethack-mcp --mirror /tmp/nh.log
 tail -f /tmp/nh.log
 ```
 
-All flags can also be set via env vars (`NETHACK_CMD`, `NETHACK_COLS`,
-`NETHACK_ROWS`, `NETHACK_PLAYER`, `NETHACK_MIRROR`, `NETHACK_SETTLE_MS`,
-`NETHACK_MAX_CHUNK`).
+## Configuration
+
+Every option can be set either as a CLI flag or as an environment variable. CLI
+flags take precedence over environment variables, and environment variables take
+precedence over defaults.
+
+| CLI flag | Environment variable | Default | Meaning |
+|----------|----------------------|---------|---------|
+| `--nethack-cmd` | `NETHACK_CMD` | `nethack` | Command used to launch NetHack. The value is split on whitespace, so `"nethack -u Agent"` runs `nethack` with `-u Agent`. |
+| `--cols` | `NETHACK_COLS` | `80` | Terminal width, in columns, for the PTY that NetHack renders into. Keep this at least 80 unless you know your frontend can parse narrower screens. |
+| `--rows` | `NETHACK_ROWS` | `24` | Terminal height, in rows, for the PTY that NetHack renders into. NetHack's standard tty layout expects 24 rows. |
+| `--mirror` | `NETHACK_MIRROR` | unset | Optional path for a raw terminal mirror. If set, the server writes NetHack's terminal stream to this file so a human can watch with `tail -f`. |
+| `--settle-ms` | `NETHACK_SETTLE_MS` | `250` | Delay after sending actions before snapshotting the screen. Increase this if NetHack output arrives slowly or state snapshots look stale. |
+| `--max-chunk` | `NETHACK_MAX_CHUNK` | `64` | Maximum number of DSL actions accepted in one `execute_actions` call. This prevents accidental runaway action chunks. |
+| `--player` | `NETHACK_PLAYER` | unset | NetHack player name passed as `-u <name>`. Leave unset to let NetHack ask interactively. |
+
+You can also source `config.example.env` and then run the server:
+
+```bash
+source config.example.env
+./target/release/nethack-mcp
+```
 
 ## MCP tools
 
