@@ -1,5 +1,7 @@
 # nethack-mcp
 
+![nethack-mcp cover](img/repocover.png)
+
 An [MCP](https://modelcontextprotocol.io/) server that lets AI agents play
 [NetHack](https://www.nethack.org/). It spawns NetHack under a pseudo-terminal,
 parses the rendered screen into an LLM-friendly structured state, and exposes a
