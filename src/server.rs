@@ -57,6 +57,7 @@ pub struct ExecuteActionsOutput {
     pub error: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub state: Option<GameState>,
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub bytes_written: usize,
     /// Full screen text after the actions executed.
     pub map: String,
@@ -78,6 +79,7 @@ pub struct SendKeysOutput {
     pub ok: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub bytes_written: usize,
     pub state: GameState,
     /// Full screen text after the keys were sent.
@@ -94,7 +96,9 @@ pub struct StartGameOutput {
     pub ok: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+    #[schemars(schema_with = "crate::schema::u16_integer")]
     pub cols: u16,
+    #[schemars(schema_with = "crate::schema::u16_integer")]
     pub rows: u16,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mirror: Option<String>,
@@ -614,8 +618,10 @@ struct StartGameParams {
     /// `nethack -u Agent`. Defaults to `nethack`.
     pub nethack_cmd: Option<String>,
     /// Terminal width (columns). Default 80.
+    #[schemars(schema_with = "crate::schema::nullable_u16_integer")]
     pub cols: Option<u16>,
     /// Terminal height (rows). Default 24.
+    #[schemars(schema_with = "crate::schema::nullable_u16_integer")]
     pub rows: Option<u16>,
     /// Player name passed as `-u <name>`. Empty = let NetHack ask.
     pub player: Option<String>,
@@ -624,8 +630,10 @@ struct StartGameParams {
     pub mirror: Option<String>,
     /// Milliseconds to wait for NetHack to settle after sending actions.
     /// Default 700.
+    #[schemars(schema_with = "crate::schema::nullable_unsigned_integer")]
     pub settle_ms: Option<u64>,
     /// Maximum actions per `execute_actions` chunk. Default 64.
+    #[schemars(schema_with = "crate::schema::nullable_unsigned_integer")]
     pub max_chunk: Option<usize>,
 }
 

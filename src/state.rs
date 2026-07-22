@@ -37,6 +37,7 @@ pub struct DirectionMoves {
     /// Compass direction: "N", "NE", "E", "SE", "S", "SW", "W", "NW".
     pub dir: String,
     /// Number of walkable tiles in that direction (0 = blocked immediately).
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub steps: u32,
 }
 
@@ -52,8 +53,11 @@ pub struct Vitals {
     pub race: String,
     pub gender: String,
     pub alignment: String,
+    #[schemars(schema_with = "crate::schema::nullable_unsigned_integer")]
     pub level: Option<u32>,
+    #[schemars(schema_with = "crate::schema::nullable_unsigned_integer")]
     pub xp_level: Option<u32>,
+    #[schemars(schema_with = "crate::schema::nullable_unsigned_integer")]
     pub xp_points: Option<u32>,
     pub hp: Option<i32>,
     pub hp_max: Option<i32>,
@@ -61,6 +65,7 @@ pub struct Vitals {
     pub pw_max: Option<i32>,
     pub ac: Option<i32>,
     pub gold: Option<i32>,
+    #[schemars(schema_with = "crate::schema::nullable_unsigned_integer")]
     pub turn: Option<u64>,
     pub conditions: Vec<String>,
     pub hunger: Option<String>,
@@ -77,6 +82,7 @@ pub struct Entity {
     pub manhattan: i32,
     /// Foreground color code from SGR / xterm-256color.
     #[serde(skip_serializing_if = "is_zero", default)]
+    #[schemars(schema_with = "crate::schema::u8_integer")]
     pub fg: u8,
     /// Human-readable foreground color name.
     pub color: String,
@@ -97,6 +103,7 @@ pub struct Feature {
     /// Foreground color code from SGR (0 = default). Useful to distinguish
     /// e.g. brown open doors from gray walls when both share the same glyph.
     #[serde(skip_serializing_if = "is_zero", default)]
+    #[schemars(schema_with = "crate::schema::u8_integer")]
     pub fg: u8,
     /// Human-readable foreground color name.
     pub color: String,
@@ -111,11 +118,16 @@ fn is_zero(v: &u8) -> bool {
 
 #[derive(Debug, Clone, Default, Serialize, JsonSchema)]
 pub struct NearbyView {
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub radius: usize,
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub cols: usize,
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub rows: usize,
     /// Hero offset within the grid (col, row).
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub hero_col: usize,
+    #[schemars(schema_with = "crate::schema::unsigned_integer")]
     pub hero_row: usize,
     pub rows_text: Vec<String>,
     /// Same nearby window as structured cells, preserving foreground color so
@@ -131,6 +143,7 @@ pub struct NearbyCell {
     pub kind: String,
     pub walkable: bool,
     #[serde(skip_serializing_if = "is_zero", default)]
+    #[schemars(schema_with = "crate::schema::u8_integer")]
     pub fg: u8,
     pub color: String,
     pub color_role: String,

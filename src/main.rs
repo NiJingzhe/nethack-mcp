@@ -1,6 +1,7 @@
 mod config;
 mod dsl;
 mod nethack_cmd;
+mod schema;
 mod server;
 mod session;
 mod state;
